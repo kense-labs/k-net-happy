@@ -1,6 +1,6 @@
 package {
     name = "net_happy"
-    version = "0.2.0"
+    version = "0.2.1"
     license = "MIT"
     edition = "2026"
     description = "K0412 K 双栈连接竞速 (网络服务 / 网络基础)"
