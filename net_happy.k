@@ -5,10 +5,10 @@ import os;
 import .internal.happy_ip;
 struct Endpoint { ip: u8[..45], port: i32 }
 struct Winner { socket: i64 = 0, index: i64 = -1 }
-fn happy_diagnostic(rc: i64) -> const u8[:] {
+inline fn happy_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; } if rc == 1 { return "invalid address pair or timing"; } if rc == 2 { return "both connections failed"; } if rc == 3 { return "deadline expired"; } return "output owns a socket";
 }
-fn family(e: const Endpoint&) -> i64 {
+inline fn family(e: const Endpoint&) -> i64 {
     if e.port < 1 || e.port > 65535 { return 0; }
     var b: u8[16] = [0; 16]; let size = happy_ip::parse(e.ip, b);
     if size == 16 {
@@ -18,11 +18,11 @@ fn family(e: const Endpoint&) -> i64 {
     }
     return size;
 }
-fn validate(a: const Endpoint&, b: const Endpoint&, delay: i64, budget: i64) -> bool {
+inline fn validate(a: const Endpoint&, b: const Endpoint&, delay: i64, budget: i64) -> bool {
     if budget <= 0 || budget > 60000 || delay < 0 || delay >= budget { return false; }
     let x = family(a); let y = family(b); return x != 0 && y != 0 && x != y;
 }
-fn remaining(end: i64) -> i64 {
+inline fn remaining(end: i64) -> i64 {
     let ns = end - clock_ns(); if ns <= 0 { return 0; } return (ns + 999999) / 1000000;
 }
 async fn attempt(e: Endpoint, delay: i64, end: i64) -> i64 {
